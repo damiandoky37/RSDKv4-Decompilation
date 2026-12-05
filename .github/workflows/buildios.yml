@@ -4,12 +4,12 @@ on:
     workflow_dispatch:
     push:
         branches: [main, master]
-
+        
 jobs:
     build-ios:
-        runs-on: macos-latest
-        steps:
-        - name: Checkout repository
+       runs-on: macos-latest
+       steps:
+            - name: Checkout repository
         uses: actions/checkout@v4
         with:
             submodules: recursive
@@ -21,7 +21,7 @@ jobs:
     xcodebuild -project "RSDKv4 ios.xcodeproj" -scheme "$SCHEME' -configuration Release -sdk iphoneos - derivedDataPath build CODE_SIGN_IDENTITY="" CODE_SIGNING_ALLOWED=NO build
 
         - name: Package unsigned IPA
-        run: |
+          run: |
         mkdir -p Payload
         APP_PATH=$(find build/Build/Products/Release-iphoneos -name "*.app" | head -n 1)
         cp -r  "$APP_PATH" Payload/
