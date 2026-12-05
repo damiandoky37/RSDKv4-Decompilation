@@ -21,11 +21,11 @@ jobs:
 
            - run: |
         mkdir -p Payload
-          APP_PATH=$(find build/Build/Products/Release-iphoneos -name "*.app" | head -n 1)
-          cp -r  "$APP_PATH" Payload/
-          zip -r RSDKv4-unsigned.ipa Payload
+        APP_PATH=$(find build/Build/Products/Release-iphoneos -name "*.app" | head -n 1)
+        cp -r  "$APP_PATH" Payload/
+        zip -r RSDKv4-unsigned.ipa Payload
         
-          - uses: actions/upload-artifact@
-          - with:
+          - uses: actions/upload-artifact@v4
+            with:
             name: RSDKv4-iOS-IPA
             path: RSDKv4-unsigned.ipa
