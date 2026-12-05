@@ -3,46 +3,31 @@ name: Build iOS IPA
 on:
     workflow_dispatch:
     push:
-        branches: [ main, master ]
-        
+        branches:
+        -main
+        -master
+
 jobs:
     build-ios:
         runs-on: macos-latest
-        
         steps:
-         - name: Checkout repository with s
-           uses: actions/checkout@v4
-           with:
+        -name: Checkout repository
+        uses: actions/checkout@v4
+        with:
             submodules: recursive
-        
-        - name: Inspect Xcode schemes
-          run: xcodebuild - list -project "RSDKv4ios.xcodeproj"
-          
-        (- name Build unsigned iOS app
-          run: |
-            SCHEME=$(xcodebuild -list -project "RSDKv4ios.xcodeproj" |  awk '/Schemes:/{getline;  gsub(/^[ \t]+|[ \t]+$/, ""); print; exit}')
-            echo "Building scheme: $SCHEME"
-            xcodebuild \
-                -project "RSDKv4ios.xcodeproj"
-                -scheme "$SCHEME" \
-                -configuration Release \
-                -sdk iphoneos \
-                -deprivedDataPath build \
-                CODE_SIGN_IDENTITY="" \
-                CODE_SINGING_REQUIRED=NO \
-                CODE_SIGNING_ALLOWED=NO \
-                build
-                
-            - name: Package unsigned IPA
-            run: |
-                mkdir - p Payload
-                APP_PATH=$(findbuild build/Build/Products/Release-iphoneos -name "*.app" | head -n 1
-                echo "Found App at: $APP_PATH"
-                cp -r "APP_PATH" Payload/
-                zip -r RSDKv4-unsigned.ipa Payload
-            
-            name: Upload IPA artifact
-            uses: actions/upload artifact
-            with:
-                name: RSDKv4-iOS-IPA
-                path: RSDKv4-unsigned.ipa
+
+-name: Build unsigned iOS app
+    run: |
+    SCHEME=$ (xcodebuild -list -project "RSDKv4 ios.xcodeproj" | awk ' /Schemes:/{getline; gsub(/^[ \t]+[ \t]+$/, ""); print; exit}')
+    echo "Building scheme: $SCHEME"
+    xcodebuild -project "RSDKv4 ios.xcodeproj" -scheme "$SCHEME' -configuration Release -sdk iphoneos - derivedDataPath build CODE_SIGN_IDENTITY="" CODE_SIGNING_ALLOWED=NO build
+
+    -name: Package unsigned IPA
+        run: | mkdir -p Payload
+        APP_PATH=$(find build/Build/Products/Release-iphoneos -name "*.app" | head -n 1)
+        cp -r RSDKv4-unsigned.ipa Payload
+        -name: Upload IPA artifact
+        uses: actions/upload-artifact@c4
+        with:
+            name: RSDKv4-iOS-IPA
+            path: RSDKv4-unsigned.ipa
