@@ -3,14 +3,13 @@ name: Build iOS IPA
 on:
     workflow_dispatch:
     push:
-        branches:
-        [main, master]
+        (branches: [main, master])
 
 jobs:
     build-ios:
         runs-on: macos-latest
         steps:
-        -name: Checkout repository
+        - name: Checkout repository
         uses: actions/checkout@v4
         with:
             submodules: recursive
