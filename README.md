@@ -18,7 +18,7 @@ Even if your platform isn't supported by the official releases, you **must** buy
 
 If you want to transfer your save(s) from the official mobile version(s), the **Android pre-forever** file path is `Android/data/com.sega.sonic1 or 2/SGame.bin` (other versions may have different file paths). Copy that file into the decompilation's folder with the name `SData.bin`.
 
-**PLEASE READ ME**
+# **PLEASE READ ME**
 If, you want file sharing support, please enable it inside your sideloader
 <img width="598" height="579" alt="image" src="https://github.com/user-attachments/assets/e2ac6fe7-9749-4a91-a83d-639edf318e0d" />
 
