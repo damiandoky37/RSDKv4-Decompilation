@@ -10,6 +10,7 @@ jobs:
           submodules: recursive
       - run: mkdir -p dependencies/ios && touch dependencies/ios/Data.rsdk       
       - run: sed -i '' 's|(RETRO_OSX)|(RETRO_iOS)|g' RSDKv4/RetroEngine.hpp
+      - run: sed -i '' 's|GL/glew.h|OpenGLES/ES1/gl.h|g' RSDKv4/RetroEngine.hpp
       - run: find . -maxdepth 4 -iname "*sdl*"
       - run: sed -i '' 's|OpenGL/gl.h|OpenGLES/ES1/gl.h|g' RSDKv4/RetroEngine.hpp
       - run: sed -i '' 's|SDL2/SDL.h|SDL.h|g' RSDKv4/RetroEngine.hpp
